@@ -1,0 +1,16 @@
+{
+  "name": "براعم الإيمان — تعلم الصلاة والقرآن",
+  "short_name": "براعم الإيمان",
+  "description": "تطبيق تعليمي ممتع يعلّم الأطفال الصلاة والقرآن الكريم وقيم الإسلام بأسلوب كرتوني محبب",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eefbfd",
+  "theme_color": "#0ea5a3",
+  "icons": [
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["education", "kids"]
+}

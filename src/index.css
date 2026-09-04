@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Baloo Bhaijaan 2", "Noto Naskh Arabic", system-ui, sans-serif;
+  --font-quran: "Amiri Quran", "Noto Naskh Arabic", serif;
+
+  --color-sky-25: #f2fbfd;
+  --color-cream: #fff9ed;
+  --color-mint: #a7f3d0;
+  --color-sun: #ffcf4d;
+  --color-coral: #ff8a7a;
+  --color-grape: #a78bfa;
+  --color-sea: #0ea5a3;
+  --color-sea-dark: #0b7d7b;
+
+  --shadow-chunky: 0 6px 0 0 rgb(0 0 0 / 0.12);
+  --shadow-soft: 0 18px 40px -18px rgb(11 125 123 / 0.35);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+  --animate-wiggle: wiggle 1.6s ease-in-out infinite;
+  --animate-twinkle: twinkle 2.4s ease-in-out infinite;
+  --animate-pop: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-shimmer: shimmer 2.2s linear infinite;
+  --animate-bounce-soft: bounceSoft 1.8s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.35; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+  @keyframes pop {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  @keyframes bounceSoft {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.04); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgb(167 243 208 / 0.35), transparent 60%),
+    radial-gradient(900px 420px at 0% 10%, rgb(255 207 77 / 0.18), transparent 55%),
+    linear-gradient(180deg, #eefbfd 0%, #fef9ee 55%, #fdf3e7 100%);
+  background-attachment: fixed;
+  color: #173f3d;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #ffd166;
+  color: #173f3d;
+}
+
+/* ---- أداة حدود إضافية ---- */
+.border-b-6 { border-bottom-width: 6px; }
+
+/* ---- Chunky game-style button ---- */
+.btn-chunky {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 1.4rem;
+  font-weight: 800;
+  border-bottom-width: 6px;
+  transition: transform 0.08s ease, border-bottom-width 0.08s ease, filter 0.15s ease;
+  touch-action: manipulation;
+  user-select: none;
+}
+.btn-chunky:active {
+  transform: translateY(4px);
+  border-bottom-width: 2px;
+}
+.btn-chunky:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ---- Quran current ayah karaoke shimmer ---- */
+.ayah-active {
+  background: linear-gradient(90deg, #ffe9a8 0%, #fff7dd 45%, #ffe9a8 100%);
+  background-size: 220% 100%;
+  animation: shimmer 3.2s linear infinite;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #9fd9d4; border-radius: 999px; border: 2px solid #eefbfd; }
+
+/* ---- Hide number spinners ---- */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* ---- Print: only the certificate ---- */
+@media print {
+  body * { visibility: hidden !important; }
+  #cert-print, #cert-print * { visibility: visible !important; }
+  #cert-print {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
