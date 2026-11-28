@@ -7,6 +7,7 @@ import { Icon } from "./Icon";
 import { StarsPill } from "./kit";
 import { useActiveKid } from "../store/appStore";
 import { sfx } from "../hooks/useAudio";
+import { DevCredit } from "./DevCredit";
 
 const NAV = [
   { to: "/", label: "بيتي", icon: "Home", color: "#f59e0b" },
@@ -63,6 +64,11 @@ export function Layout() {
       <main className="relative z-10 mx-auto max-w-5xl px-4 pt-5">
         <Outlet />
       </main>
+
+      <footer className="relative z-10 mx-auto max-w-5xl px-4 pt-10 pb-4 text-center">
+        <p className="text-xs font-bold text-slate-500">© {new Date().getFullYear()} براعم الإيمان</p>
+        <DevCredit className="mt-8" />
+      </footer>
 
       {/* شريط تنقل سفلي للأطفال */}
       <nav className="fixed bottom-0 inset-x-0 z-40 px-3 pb-3">
